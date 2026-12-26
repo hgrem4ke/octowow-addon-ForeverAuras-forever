@@ -1,5 +1,10 @@
 # Changelog
 
+## 2026-12-26 — Mount / spell icon error
+
+### Fixed
+- Lua error when casting a spell such as summoning a mount (`bad argument #1 to 'GetSpellBookItemTexture'`): spell icons are now requested through `C_Spell.GetSpellTexture`, which accepts spell names (`Compatibility.lua`). Confirmed working in game.
+
 ## 2026-12-25 — Version 1.4.75-octo1 import
 
 ### Fixed

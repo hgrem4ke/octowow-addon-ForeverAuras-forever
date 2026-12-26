@@ -81,10 +81,17 @@ do
   end
 end
 
-if GetSpellTexture then
-  Private.ExecEnv.GetSpellIcon = GetSpellTexture
+-- OctoWoW Forever: the global GetSpellTexture (OctoCompat) hands a spell name to
+-- C_SpellBook, which only takes a slot number. C_Spell accepts names and ids.
+if C_Spell and C_Spell.GetSpellTexture then
+  local legacy = GetSpellTexture
+  Private.ExecEnv.GetSpellIcon = function(id, bookType)
+    if bookType and legacy then return legacy(id, bookType) end
+    if type(id) == "nil" then return nil end
+    return C_Spell.GetSpellTexture(id)
+  end
 else
-  Private.ExecEnv.GetSpellIcon = C_Spell.GetSpellTexture
+  Private.ExecEnv.GetSpellIcon = GetSpellTexture
 end
 
 if IsUsableSpell then
